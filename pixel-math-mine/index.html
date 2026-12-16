@@ -25,7 +25,7 @@ ensureRecords();
 function factKey(f){return f.a+'x'+f.b}
 function recordAttempt(f,correct,hinted=false,elapsedMs=0){
  ensureRecords();const key=factKey(f);let m=data.mastery[key]||{a:f.a,b:f.b,attempts:0,right:0,wrong:0,hints:0,streak:0,bestStreak:0,lastAt:null,mastered:false,needsReview:false,independentRight:0,assistedRight:0,totalResponseMs:0};
- m.attempts++;if(correct){m.right++;m.streak++;if(hinted){m.assistedRight++;}else m.independentRight++;m.bestStreak=Math.max(m.bestStreak,m.streak);}else{m.wrong++;m.streak=0;if(m.mastered)m.needsReview=true;}
+ m.attempts++;if(correct){m.right++;m.streak++;if(hinted){m.hints++;m.assistedRight++;}else m.independentRight++;m.bestStreak=Math.max(m.bestStreak,m.streak);}else{m.wrong++;m.streak=0;if(m.mastered)m.needsReview=true;}
  m.totalResponseMs+=Math.max(0,elapsedMs);m.lastAt=new Date().toISOString();m.accuracy=m.attempts?m.right/m.attempts:0;
  if(m.streak>=5&&m.accuracy>=.8){m.mastered=true;m.needsReview=false;}
  data.mastery[key]=m;
